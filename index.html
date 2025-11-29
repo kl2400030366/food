@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Waste Reduction Prototype</title>
+    
+    <style>
+        /* --- Basic Reset and Typography --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2e8b57; /* Sea Green */
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* --- Section Styling --- */
+        .section-header {
+            background-color: #e0f2f1;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 6px;
+            border-left: 5px solid #2e8b57;
+        }
+
+        h2 {
+            margin: 0;
+            color: #2e8b57;
+        }
+
+        /* --- Food Donor Form Styles --- */
+        .listing-form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .listing-form input[type="text"], 
+        .listing-form input[type="date"],
+        .listing-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't widen the input */
+        }
+
+        .listing-form button {
+            background-color: #4CAF50; /* Green */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 25px;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .listing-form button:hover {
+            background-color: #45a049;
+        }
+
+        /* --- Recipient Listings Table Styles --- */
+        .listings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .listings-table th, .listings-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .listings-table th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+
+        .listings-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .action-button {
+            background-color: #007bff; /* Blue for action */
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .action-button:hover {
+            background-color: #0056b3;
+        }
+        
+        /* --- Responsive Layout (Basic) --- */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 10px;
+            }
+
+            .listings-table, .listings-table thead, .listings-table tbody, .listings-table th, .listings-table td, .listings-table tr { 
+                display: block; /* Stack table content */
+            }
+
+            .listings-table thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            .listings-table td {
+                border: none;
+                border-bottom: 1px solid #eee; 
+                position: relative;
+                padding-left: 50%; 
+            }
+
+            .listings-table td:before {
+                position: absolute;
+                top: 6px;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                font-weight: bold;
+                content: attr(data-label); /* Use data-label for headers */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>FEDF-PS09: Food Waste Reduction Platform</h1>
+        
+        <div class="section-header">
+            <h2>📦 Food Donor: List Surplus Food</h2>
+            <p>Use this form to list your organization's available surplus food for donation.</p>
+        </div>
+        
+        <form class="listing-form">
+            <label for="item">Item Name/Description</label>
+            <input type="text" id="item" placeholder="e.g., 50 lbs of Mixed Produce" required>
+
+            <label for="quantity">Quantity (e.g., 5 cases, 100 units)</label>
+            <input type="text" id="quantity" placeholder="e.g., 5 cases" required>
+
+            <label for="donor-org">Donor Organization</label>
+            <input type="text" id="donor-org" value="The Big Bakery (Placeholder)" required>
+
+            <label for="exp-date">Best-By/Expiration Date</label>
+            <input type="date" id="exp-date">
+            
+            <label for="notes">Pickup Notes / Instructions</label>
+            <textarea id="notes" rows="3" placeholder="e.g., Must be picked up before 5 PM today. Requires cold storage."></textarea>
+
+            <button type="submit">Publish Donation Listing</button>
+        </form>
+
+        <div class="section-header">
+            <h2>🛒 Recipient Organization: Available Donations</h2>
+            <p>View food surplus listings posted by local donors and coordinate pickup.</p>
+        </div>
+
+        <table class="listings-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Donor</th>
+                    <th>Expires</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="Item">100 Loaves of Bread</td>
+                    <td data-label="Quantity">50 lbs</td>
+                    <td data-label="Donor">The Big Bakery</td>
+                    <td data-label="Expires">2025-12-10</td>
+                    <td data-label="Action"><button class="action-button">Request Claim</button></td>
+                </tr>
+                <tr>
+                    <td data-label="Item">Case of Canned Beans</td>
+                    <td data-label="Quantity">200 cans</td>
+                    <td data-label="Donor">City Market</td>
+                    <td data-label="Expires">2026-05-01</td>
+                    <td data-label="Action"><button class="action-button">Request Claim</button></td>
+                </tr>
+                <tr>
+                    <td data-label="Item">3 Cases of Milk (Dairy)</td>
+                    <td data-label="Quantity">24 gallons</td>
+                    <td data-label="Donor">Local Dairy Farm</td>
+                    <td data-label="Expires">2025-11-08</td>
+                    <td data-label="Action"><button class="action-button">Request Claim</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+<script>
+// Get all request claim buttons
+document.querySelectorAll(".action-button").forEach(function(button) {
+    button.addEventListener("click", function () {
+        // Disable the button
+        button.disabled = true;
+        button.textContent = "Claimed";
+        button.style.backgroundColor = "#6c757d"; // gray
+        button.style.cursor = "not-allowed";
+    });
+});
+</script>
+
+</body>
+</html>
